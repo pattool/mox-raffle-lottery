@@ -1,0 +1,100 @@
+# pragma version 0.4.1
+
+# ------------------------------------------------------------------
+#                             NATSPEC
+# ------------------------------------------------------------------
+"""
+@license MIT
+"""
+
+# https://github.com/smartcontractkit/chainlink/blob/develop/contracts/src/v0.8/interfaces/VRFCoordinatorV2Interface.sol
+
+# ------------------------------------------------------------------
+#                            FUNCTIONS
+# ------------------------------------------------------------------
+@external
+@view
+def getRequestConfig() -> (uint16, uint32, Bytes[1000]):
+    ...
+
+
+@external
+def requestRandomWords(
+    keyHash: bytes32, 
+    subId: uint256,  
+    minimumRequestConfirmations: uint16,
+    callbackGasLimit: uint32,
+    numWords: uint32,
+    extraArgs: Bytes[1000]
+) -> uint256:
+    ...
+
+
+@external
+def createSubscription() -> uint256:
+    ...
+
+
+# ------------------------------------------------------------------
+#                        V2.5 NEW FUNCTIONS
+# ------------------------------------------------------------------
+
+@external
+def acceptSubscriptionOwnerTransfer(subId: uint256):
+    ...
+
+@external
+def addConsumer(subId: uint256, consumer: address):
+    ...
+
+@external
+def removeConsumer(subId: uint256, consumer: address):
+    ...
+
+@external
+def requestSubscriptionOwnerTransfer(subId: uint256, newOwner: address):
+    ...
+
+@external
+def cancelSubscription(subId: uint256, to: address):
+    ...
+
+#@external
+#@view
+#def getSubscription(subId: uint256) -> (uint96, uint64, address, address[]):
+#    ...
+
+@external
+@view
+def pendingRequestExists(subId: uint256) -> bool:
+    ...
+
+#@external
+#@view
+#def getActiveSubscriptionIds(startIndex: uint256, maxCount: uint256) -> uint256[]:
+#    ...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
