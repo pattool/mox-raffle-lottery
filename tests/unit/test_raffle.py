@@ -156,7 +156,6 @@ def test_check_is_raffle_ready_returns_false_if_raffle_isnt_open(user, raffle_en
 
 def test_simple_winner_check(raffle_entered, user):
     """Just check if we can access recent_winner"""
-    # This should work without any VRF calls
     current_winner = raffle_entered.recent_winner()
     print(f"Current winner: {current_winner}")
     assert current_winner == "0x0000000000000000000000000000000000000000"

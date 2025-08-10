@@ -49,7 +49,7 @@ class StatefulFuzzer(RuleBasedStateMachine):
             self.vrf_coordinator.address,          
         ) 
 
-        # Track VRF requests properly
+        # Track VRF requests 
         self.pending_request_id = None
         self.request_counter = 0
         
@@ -71,7 +71,6 @@ class StatefulFuzzer(RuleBasedStateMachine):
         
         if initial_state != RAFFLE_OPEN:  # If not OPEN
             print(f"    ⚠️ WARNING: Raffle not in OPEN state! State: {initial_state}")
-            #self._emergency_reset()
 
                 
     @rule(user_seed=strategy("uint256", min_value=1, max_value=100))
@@ -116,7 +115,7 @@ class StatefulFuzzer(RuleBasedStateMachine):
         try:
             print(f"    🎲 Triggering winner selection with {len(contract_players)} players")
             
-            # Use pick_winner() like in your unit tests, not performUpkeep()
+            # Use pick_winner() like in unit tests
             self.raffle.pick_winner()
             
             print(f"    📡 Winner selection triggered, raffle should now be CALCULATING")
@@ -137,7 +136,7 @@ class StatefulFuzzer(RuleBasedStateMachine):
         try:
             print(f"    🎯 Fulfilling VRF request...")
             
-            # Use the EXACT pattern from your unit tests:
+            # Use the EXACT pattern from unit tests:
             # vrf.fulfillRandomWords(0, raffle_entered.address)
             with boa.env.prank(self.vrf_coordinator.address):
                 self.vrf_coordinator.fulfillRandomWords(0, self.raffle.address)
@@ -228,7 +227,6 @@ class StatefulFuzzer(RuleBasedStateMachine):
         # This would indicate a problem
         if state == RAFFLE_CALCULATING and len(contract_players) == 0:
             print("    ⚠️ WARNING: CALCULATING state with no players - this shouldn't happen")
-            # Don't fail the test, just warn
 
 
 # ------------------------------------------------------------------
@@ -237,7 +235,7 @@ class StatefulFuzzer(RuleBasedStateMachine):
 TestStatefulFuzzing = StatefulFuzzer.TestCase
 
 TestStatefulFuzzing.settings = settings(
-    max_examples=30, 
+    max_examples=500, 
     stateful_step_count=50, 
     deadline=30000) # 30 seconds timeout
 
